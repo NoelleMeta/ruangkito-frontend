@@ -1,0 +1,217 @@
+.container {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+.tab {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  background: #f8f8f8;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.tab.active {
+  background: #fff;
+  border-color: #999;
+  font-weight: 600;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.card {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.row input,
+.row select {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+.primary {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.danger {
+  background: #dc2626;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.table-wrapper {
+  width: 100%;
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid #eee;
+}
+th {
+  background: #fafafa;
+  font-weight: 600;
+}
+
+/* Jadwal layout */
+.jadwal-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.jadwal-layout .div1 {
+  background: #fff;
+  color: #000;
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid #e6e6e6;
+}
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+.div2,
+.div3,
+.div4 {
+  background: #fff;
+  color: #000;
+  border: 1px solid #e6e6e6;
+}
+.bottom-grid .card {
+  padding: 12px;
+  min-height: 220px;
+}
+.div1 .form input,
+.div1 .form select,
+.div1 textarea {
+  background: #fff;
+  color: #111;
+  border: 1px solid #ccc;
+}
+.div1 .primary {
+  background: #000;
+  color: #fff;
+}
+
+/* small table inside colored panels */
+.table-wrapper.small {
+  max-height: 380px;
+  overflow: auto;
+}
+.table-wrapper.small table {
+  width: 100%;
+  background: transparent;
+  color: #000;
+}
+.table-wrapper.small th,
+.table-wrapper.small td {
+  border-bottom: 1px solid #eee;
+  padding: 8px;
+}
+.table-wrapper.small thead th {
+  background: #f5f5f5;
+  font-weight: 700;
+}
+
+/* action buttons inside colored panels */
+.table-wrapper.small td button {
+  margin-left: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+.table-wrapper.small td .primary {
+  background: #2563eb;
+  color: #fff;
+}
+.table-wrapper.small td .danger {
+  background: #dc2626;
+  color: #fff;
+}
+.table-wrapper.small tbody tr:nth-child(odd) {
+  background: #fff;
+}
+.table-wrapper.small tbody tr:nth-child(even) {
+  background: #f8f8f8;
+}
+.table-wrapper.small td:last-child {
+  width: 120px;
+}
+
+/* Make detail rows look more like stacked cards */
+.table-wrapper.small tbody tr td:first-child {
+  padding: 12px 8px;
+}
+.table-wrapper.small tbody tr {
+  border-bottom: 1px solid #eee;
+}
+
+@media (max-width: 900px) {
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Modal styles for edit form */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+.modal {
+  background: #fff;
+  padding: 18px;
+  border-radius: 10px;
+  width: 640px;
+  max-width: 95%;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+.modal .row {
+  margin-bottom: 8px;
+}

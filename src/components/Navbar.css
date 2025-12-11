@@ -1,0 +1,225 @@
+.sidebar {
+  width: 240px;
+  background-color: #0f172a; /* dark */
+  color: white;
+  height: var(--app-initial-height, 100vh);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: fixed; /* keep it always in place */
+  top: 0;
+  left: 0;
+  z-index: 1200;
+  overflow-y: auto;
+  transition: transform 220ms ease;
+}
+
+.sidebar.collapsed {
+  transform: translateX(-100%);
+}
+
+.sidebar-top {
+  padding: 20px;
+  position: relative; /* allow absolute child without overlapping content */
+  padding-right: 68px; /* reserve space for the toggle button */
+}
+
+.sidebar-controls {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-toggle {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  color: #0f172a;
+  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1400;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.06);
+  transition:
+    transform 120ms ease,
+    background 120ms ease;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.sidebar-toggle:hover {
+  transform: translateY(-1px);
+}
+
+.sidebar.collapsed .brand a {
+  display: none;
+}
+.sidebar.collapsed .sidebar-nav a {
+  text-align: center;
+  padding: 10px 6px;
+}
+.sidebar.collapsed .sidebar-bottom {
+  display: none;
+}
+.sidebar.collapsed .admin-toggle {
+  text-align: center;
+}
+
+.sidebar-top {
+  padding: 20px;
+}
+
+/* external toggle button - visible even when sidebar is hidden */
+.sidebar-toggle-outside {
+  position: fixed;
+  left: 12px; /* default: left edge when sidebar is collapsed */
+  top: 12px;
+  z-index: 1500;
+  transition: left 220ms ease;
+}
+
+.sidebar-toggle-outside.open {
+  left: 228px; /* sits at the right edge of a 240px sidebar (12px inset) */
+}
+
+.sidebar-toggle-outside.collapsed {
+  left: 12px; /* near the left edge of viewport */
+}
+
+.brand a {
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sidebar-nav {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-nav a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+.sidebar-nav a .badge {
+  display: inline-block;
+  background: #ffb020;
+  color: #0f172a;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 8px;
+  font-size: 0.75rem;
+}
+
+.sidebar-nav a.active,
+.sidebar-nav a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+}
+
+/* Admin dropdown in sidebar */
+.admin-dropdown {
+  position: relative;
+}
+.admin-toggle {
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+}
+.admin-toggle:hover,
+.admin-toggle.open {
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+}
+.admin-menu {
+  position: absolute;
+  left: 0;
+  top: 42px;
+  background: #071028;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 8px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 1300;
+}
+.admin-menu a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+.admin-menu a:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.sidebar-bottom {
+  padding: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.user-info .user-name {
+  font-weight: 600;
+}
+
+.logout-button {
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  opacity: 0.95;
+}
+
+/* Responsive design */
+@media (max-width: 900px) {
+  /* Collapse sidebar to top header in small screens */
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    position: relative;
+    display: block;
+  }
+  .sidebar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sidebar-nav {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    overflow-x: auto;
+  }
+  .sidebar-bottom {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar-nav a {
+    padding: 8px 10px;
+  }
+}

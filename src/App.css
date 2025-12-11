@@ -1,0 +1,61 @@
+#root {
+  width: 100%;
+  min-height: var(--app-initial-height, 100vh);
+}
+
+.app-container {
+  display: flex;
+  flex-direction: row; /* sidebar left, content right */
+  min-height: var(--app-initial-height, 100vh);
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+  width: 100%;
+  margin-left: 240px; /* leave space for fixed sidebar */
+  transition:
+    margin-left 220ms ease,
+    display 220ms ease;
+}
+
+/* limit content width while keeping sidebar full height */
+.main-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* When the sidebar is fully collapsed we want the page content to visually center
+   so single-column pages look centered rather than left-aligned. We use a body
+   class applied by the Navbar component. */
+body.sidebar-collapsed .main-content {
+  margin-left: 0; /* no reserved space for sidebar */
+  display: flex;
+  align-items: flex-start; /* keep content top-aligned */
+  justify-content: center;
+}
+
+body.sidebar-collapsed .main-inner {
+  /* Keep the same maximum width as the normal layout so the dashboard
+     doesn't visually shrink when the sidebar is collapsed. Use an inner
+     padding and box-sizing so the content will fit smaller viewports. */
+  max-width: 1200px;
+  width: 100%;
+  box-sizing: border-box;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .main-content {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: 10px;
+  }
+}

@@ -1,0 +1,193 @@
+/* AvailabilityGrid styles: rooms are columns (single row headers), hours are vertical rows */
+.availability-grid-container {
+  width: 100%;
+}
+
+.availability-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.availability-date {
+  font-size: 0.95rem;
+  color: var(--text-color);
+}
+.availability-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+.legend-item {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+.legend-item.available {
+  background: #e6ffed;
+  border: 1px solid #25a34a;
+}
+.legend-item.occupied {
+  background: #ffecec;
+  border: 1px solid #d9534f;
+}
+.legend-item.pending {
+  background: #fff7e6;
+  border: 1px solid #f0ad4e;
+}
+
+.availability-grid {
+  display: grid;
+  gap: 6px;
+  align-items: stretch;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto; /* allow horizontal scroll when needed */
+  padding-bottom: 8px;
+}
+
+.header-cell {
+  background: #f4f6f8;
+  padding: 10px 8px;
+  border: 1px solid var(--border-color);
+  text-align: center;
+  font-weight: 600;
+}
+.time-header {
+  text-align: left;
+  padding-left: 14px;
+}
+.room-header .room-code {
+  font-size: 0.85rem;
+  color: #333;
+}
+.room-header .room-name {
+  font-size: 0.9rem;
+  color: #111;
+  margin-top: 4px;
+}
+.room-header .room-type {
+  font-size: 0.75rem;
+  color: #666;
+  margin-top: 4px;
+}
+
+.time-cell {
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  background: #fff;
+  font-weight: 600;
+}
+
+.slot-cell {
+  padding: 10px 8px;
+  border: 1px solid var(--border-color);
+  text-align: center;
+  cursor: default;
+  user-select: none;
+}
+.slot-cell.available {
+  background: #e6ffed;
+  border-color: #25a34a;
+  color: #114b17;
+  cursor: pointer;
+}
+.slot-cell.occupied {
+  background: #ffecec;
+  border-color: #d9534f;
+  color: #6a1f1f;
+}
+.slot-cell.pending {
+  background: #fff7e6;
+  border-color: #f0ad4e;
+  color: #8a5600;
+}
+
+/* Tooltip for occupied slots */
+.slot-cell {
+  position: relative; /* anchor for tooltip */
+}
+.slot-tooltip {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100% + 8px);
+  background: #0b1220;
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6);
+  min-width: 200px;
+  z-index: 2200;
+  font-size: 0.9rem;
+}
+.slot-tooltip .tt-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.slot-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid #0b1220;
+}
+
+/* Tooltip when placed below the cell */
+.slot-tooltip.bottom {
+  top: calc(100% + 8px);
+  bottom: auto;
+}
+.slot-tooltip.bottom::after {
+  top: auto;
+  bottom: 100%;
+  border-top: 0;
+  border-bottom: 6px solid #0b1220;
+}
+
+/* Responsive: on small screens allow horizontal scrolling and shrink columns */
+@media (max-width: 900px) {
+  .availability-grid {
+    gap: 4px;
+    overflow-x: auto; /* only enable horizontal scroll on small screens */
+  }
+  .header-cell,
+  .slot-cell,
+  .time-cell {
+    padding: 8px 6px;
+  }
+}
+
+.time-header {
+  text-align: left;
+  padding-left: 14px;
+}
+
+/* Make the leftmost column (hours) sticky so it doesn't scroll horizontally */
+.availability-grid {
+  position: relative;
+}
+.time-header,
+.time-cell {
+  position: -webkit-sticky; /* Safari */
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  background: #fff; /* ensure it covers scrolled content */
+  /* prevent overlapping borders artifacts */
+  box-shadow: 2px 0 0 rgba(0, 0, 0, 0.03);
+}
+
+/* Keep the corner header on top */
+.time-header {
+  z-index: 6;
+  background: #f4f6f8;
+}
